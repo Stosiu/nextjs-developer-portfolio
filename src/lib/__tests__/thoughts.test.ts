@@ -58,6 +58,16 @@ describe('thoughts rendering', () => {
     expect(thought!.tags).toEqual(['AI', 'Career', 'Culture']);
   });
 
+  it('every-line-by-an-agent renders correctly', async () => {
+    const thought = await getThoughtBySlug('every-line-by-an-agent');
+    expect(thought).not.toBeNull();
+    expect(thought!.title).toBe('Every Line Was Written by an Agent. Every Decision Was Mine.');
+    expect(thought!.html).toContain('<h2');
+    expect(thought!.html).toContain('bull-board');
+    expect(thought!.html).toContain('/images/thoughts/every-line-by-an-agent/aperi-search-console.jpg');
+    expect(thought!.tags).toEqual(['AI', 'Open Source', 'Workflow']);
+  });
+
   it('returns null for non-existent slug', async () => {
     const thought = await getThoughtBySlug('does-not-exist');
     expect(thought).toBeNull();
