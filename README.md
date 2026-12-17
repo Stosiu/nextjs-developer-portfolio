@@ -31,7 +31,7 @@ Vercel is the recommended host, because the template uses Vercel Cron to keep th
 
 ### Terminal hero
 
-The page opens on a headline and a terminal that types out `whoami`, a short bio and a booking command. The replay button runs it again, and the logo marquee of past clients sits right under it.
+The page opens on a headline and a terminal that types out `whoami`, a short bio and a booking command. The replay button runs it again. Behind it a dithered particle planet with a ring and drifting dust keeps orbiting; the cursor pushes particles aside, a click sends a shockwave and holding the button pulls them into a gravity well. A pixel UFO patrols the left side of the hero and now and then hovers to beam particles up. When the cursor is in the hero it turns its eye towards it and follows at a distance, darts away if the cursor gets too close and gets knocked back by shockwaves; catching it with a click sends it off in a warp streak until it flies back in. Right under the hero, a two-row grid of past clients swaps one logo at a time.
 
 ### Open source
 

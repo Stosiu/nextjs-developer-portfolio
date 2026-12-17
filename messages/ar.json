@@ -209,8 +209,6 @@
     "travel3": "// ping -c 1 every-continent.dev",
     "footer1": "// وصلت للنهاية",
     "footer2": "// EOF",
-    "default1": "// ...",
-    "default2": "// تتصفح فقط؟",
     "openSource1": "// npm i، وفي مكان ما يعمل كودي",
     "openSource2": "// موافقة من شخص غريب لها طعم مختلف",
     "openSource3": "// git push --إلى-إنتاج-الآخرين"

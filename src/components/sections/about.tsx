@@ -50,7 +50,7 @@ function Portrait() {
     >
       <div className="absolute -inset-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(var(--accent-rgb),0.18),transparent_70%)] blur-2xl" />
 
-      <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10">
+      <div data-comment="" className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10">
         <Image
           src={siteConfig.avatar}
           alt={siteConfig.name}

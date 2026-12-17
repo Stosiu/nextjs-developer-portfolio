@@ -45,7 +45,7 @@ Array of `Experience` entries (role, company, period, description, icon, optiona
 
 ### `src/config/logos.ts` — Client logos
 
-Array of `{name, logo}` for the scrolling marquee. SVGs go in `public/logos/`.
+Array of `{name, logo, url, scale?}` for the client grid: two rows (12 slots on desktop, 8 on tablet, 6 on mobile) where one logo at a time swaps for one not shown, paused on hover, off-screen and with reduced motion. Logos are sized to an equal area from their natural aspect ratio; `scale` multiplies that size for files with built-in padding. SVGs go in `public/logos/`.
 
 ### `src/config/companies.ts` — Footer company registrations
 
@@ -119,15 +119,17 @@ src/
     navbar.tsx              # Sticky nav with scroll detection
     language-switcher.tsx   # EN/PL/AR locale buttons
     terminal.tsx            # Interactive typing animation
-    cursor-comment.tsx      # Floating code comments that follow scroll
+    dither-planet.tsx       # Hero canvas: particle planet, ring, dust and a left-side UFO that watches and follows the cursor and beams particles up, Bayer-dithered, reacts to the pointer
+    interactive-dots.tsx    # Projects dot grid that brightens around the cursor, redrawn only on mouse move
+    cursor-comment.tsx      # Code comment typed next to the cursor, only over elements marked `data-comment` (terminal, section titles, about photo, copyright)
     travel-map.tsx          # Lazy loader for the travel globe
     travel-globe.tsx        # 3D globe with pins and sticky notes
     thoughts-list.tsx       # Client-side search, tag filter, pagination (uses nuqs)
     ui/                     # shadcn/ui + reusable components (stat-card, section-heading, badge, etc.)
     sections/
-      hero.tsx              # Terminal + CTA
+      hero.tsx              # Terminal + CTA over the dithered planet
       about.tsx             # Bio + tags + photo
-      logos.tsx              # Scrolling client logo marquee
+      logos.tsx             # Two-row client logo grid that swaps one logo at a time
       projects.tsx          # Project cards grid
       stats.tsx             # Bento dashboard (GitHub + AI + Spotify)
       experience.tsx        # Work history timeline
@@ -270,7 +272,6 @@ When proposing a thumbnail prompt, always output the full prompt ready to copy-p
 
 ### RTL Support
 - Tailwind `rtl:` variant for directional styles
-- Logos marquee reverses via CSS `[dir="rtl"]`
 - Arrow icons use `rtl:rotate-180`
 
 ### Styling
@@ -282,6 +283,7 @@ When proposing a thumbnail prompt, always output the full prompt ready to copy-p
 ### Animations
 - Terminal typing: custom useState/useEffect loop
 - Count-up numbers: IntersectionObserver + requestAnimationFrame
+- Hero planet: Canvas 2D rendered at 1/3 resolution and thresholded with an 8×8 Bayer matrix; particle count scales with the planet's size, 60 fps on fine pointers and 30 fps on touch, paused off-screen, a single static frame with reduced motion
 - Section reveals: Framer Motion `whileInView`
 - All animations respect `prefers-reduced-motion`
 

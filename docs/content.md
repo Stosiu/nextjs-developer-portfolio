@@ -11,7 +11,7 @@ Adding a language means editing four places:
 3. `localeLabels` in `src/components/language-switcher.tsx`
 4. `OG_LOCALE_MAP` in `src/app/[locale]/layout.tsx`
 
-Removing one is the same four places plus deleting the message file. RTL is decided by `locale === 'ar'` in `src/app/[locale]/layout.tsx`, which sets `dir="rtl"`; widen that check for another RTL locale. Styling uses Tailwind's `rtl:` variant, so margins, arrows and the marquee direction flip automatically, and `tracking-wider`/`tracking-widest` are reset under RTL so joined scripts are not spaced apart.
+Removing one is the same four places plus deleting the message file. RTL is decided by `locale === 'ar'` in `src/app/[locale]/layout.tsx`, which sets `dir="rtl"`; widen that check for another RTL locale. Styling uses Tailwind's `rtl:` variant, so margins and arrows flip automatically, and `tracking-wider`/`tracking-widest` are reset under RTL so joined scripts are not spaced apart.
 
 ## Thoughts (blog)
 
