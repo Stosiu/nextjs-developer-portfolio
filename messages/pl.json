@@ -209,8 +209,6 @@
     "travel3": "// ping -c 1 kazdy-kontynent.dev",
     "footer1": "// dotarłeś na sam dół",
     "footer2": "// EOF",
-    "default1": "// ...",
-    "default2": "// tylko przeglądasz?",
     "openSource1": "// npm i, i gdzieś działa mój kod",
     "openSource2": "// LGTM od obcej osoby smakuje inaczej",
     "openSource3": "// git push --na-produkcję-obcych-ludzi"

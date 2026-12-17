@@ -7,11 +7,12 @@ import {siteConfig} from '@/config/site';
 
 const INTERACTIVE_SELECTOR =
   'a, button, [role="button"], input, select, textarea, [data-no-follower]';
+const TARGET_SELECTOR = '[data-comment]';
 
 const SECTION_IDS = ['hero', ...siteConfig.sections] as const;
 type SectionId = (typeof SECTION_IDS)[number];
 
-const COMMENT_KEYS: Record<SectionId | 'default' | 'footer' | 'travel', readonly string[]> = {
+const COMMENT_KEYS: Record<SectionId | 'footer' | 'travel', readonly string[]> = {
   hero: ['hero1', 'hero2', 'hero3'],
   about: ['about1', 'about2', 'about3'],
   projects: ['projects1', 'projects2', 'projects3'],
@@ -20,16 +21,13 @@ const COMMENT_KEYS: Record<SectionId | 'default' | 'footer' | 'travel', readonly
   experience: ['experience1', 'experience2', 'experience3'],
   travel: ['travel1', 'travel2', 'travel3'],
   footer: ['footer1', 'footer2'],
-  default: ['default1', 'default2'],
 };
 
 function pickRandom(arr: readonly string[]): string {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function detectSection(element: Element | null): SectionId | 'footer' | 'default' {
-  if (!element) return 'default';
-
+function detectSection(element: Element): SectionId | 'footer' | null {
   let el: Element | null = element;
   while (el) {
     const id = el.id as SectionId;
@@ -37,7 +35,7 @@ function detectSection(element: Element | null): SectionId | 'footer' | 'default
     if (el.tagName === 'FOOTER' || el.id === 'footer') return 'footer';
     el = el.parentElement;
   }
-  return 'default';
+  return null;
 }
 
 function isInteractive(element: Element | null): boolean {
@@ -132,7 +130,7 @@ export function CursorComment({countryCount}: {countryCount: number}) {
 
   const showNextComment = useCallback(
     (section: string) => {
-      const keys = COMMENT_KEYS[section as keyof typeof COMMENT_KEYS] ?? COMMENT_KEYS.default;
+      const keys = COMMENT_KEYS[section as keyof typeof COMMENT_KEYS];
       let key = pickRandom(keys);
       if (key === currentKey.current && keys.length > 1) {
         key = pickRandom(keys.filter((k) => k !== currentKey.current));
@@ -175,21 +173,28 @@ export function CursorComment({countryCount}: {countryCount: number}) {
       cursorY.set(e.clientY + 16);
 
       const el = document.elementFromPoint(e.clientX, e.clientY);
+      const target = el?.closest(TARGET_SELECTOR);
+      const section = target && !isInteractive(el) ? target.getAttribute('data-comment') || detectSection(target) : null;
 
-      if (isInteractive(el)) {
-        setVisible(false);
+      if (!section) {
+        hide();
         return;
       }
 
       setVisible(true);
-      const section = detectSection(el);
       updateComment(section);
     }
 
-    function handleMouseLeave() {
+    function hide() {
       setVisible(false);
+      if (!currentSection.current) return;
       currentSection.current = '';
-      if (rotateTimer.current) clearInterval(rotateTimer.current);
+      clearTimers();
+      setDisplayText('');
+    }
+
+    function handleMouseLeave() {
+      hide();
     }
 
     function handleResize() {

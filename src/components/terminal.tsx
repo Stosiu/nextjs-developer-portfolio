@@ -38,7 +38,7 @@ function TerminalShell({
   onReplay: () => void;
 }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-black/60 backdrop-blur-sm overflow-hidden shadow-2xl shadow-brand-500/5">
+    <div data-comment="hero" className="rounded-lg border border-white/10 bg-black/60 backdrop-blur-sm overflow-hidden shadow-2xl shadow-brand-500/5">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
         <motion.div
           className="w-3 h-3 rounded-full bg-red-500/80"
